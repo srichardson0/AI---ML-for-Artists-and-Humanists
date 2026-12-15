@@ -1,0 +1,5 @@
+# Too large for GitHub (207 MB; limit is 100 MB). Download from the Movie Plot Embeddings Dataset (Abraham, 2025).
+data/final_dataset.csv
+
+# Python cache
+__pycache__/

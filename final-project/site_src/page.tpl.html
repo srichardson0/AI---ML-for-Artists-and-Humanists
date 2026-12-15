@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the Idea of AI Changed on Screen</title>
+<meta name="description" content="A topic model of {n_films_fmt} films about AI from 1930 to 2024, and what recent films suggest about how people see AI today.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@400;500&family=Stack+Sans+Text:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<header class="section hero">
+  <p class="label">DATA 78000 · CUNY Graduate Center · Fall 2026</p>
+  <h1>How the idea of AI changed on screen</h1>
+  <p class="subtitle">A topic model of {n_films_fmt} films from 1930 to 2024, and what recent films suggest about how people see AI today</p>
+  <div class="text">
+    <p class="lead">For much of the twentieth century, most people encountered artificial intelligence through fiction, and especially through film, long before they used an AI system themselves. That relationship has changed. By 2025, 34 percent of U.S. adults reported having used ChatGPT (Pew Research Center, 2025), and for many people AI now takes the form of a conversational interface on a phone or laptop.</p>
+    <p>This project asks how depictions of AI on screen changed over that period, and what the most recent depictions suggest about current public perceptions of AI. The corpus contains {n_films_fmt} films released between 1930 and 2024 whose Wikipedia plot summaries mention AI or robots, along with {n_books_fmt} books from the CMU Book Summary Dataset. I analyzed the plot summaries with Latent Dirichlet Allocation (LDA), a topic model that finds groups of words that tend to appear together across a large collection of texts. I read each group as a recurring story type. Every visualization below is generated directly from the model’s output, and each mark represents a single film or book.</p>
+  </div>
+</header>
+
+<section class="section" id="words">
+  <p class="label">1 · The words films use for AI</p>
+  <h2>The words films use for 'Artificial Intelligence'</h2>
+  <p class="change">Films that call it AI <span class="num">{ai_word_70}%</span> in the 1970s, <span class="num">{ai_word_now}%</span> in <span class="pill">2020–2024</span></p>
+
+  <div class="cloud" id="cloud">
+    <div class="cloud-head">
+      <p class="cloud-year" aria-live="polite">1930–1934</p>
+      <p class="cloud-meta label"></p>
+    </div>
+    <div class="cloud-stage" aria-hidden="true"></div>
+    <div class="key cloud-key">
+      <span><i class="sw sw-body"></i> words for AI with a body</span>
+      <span><i class="sw sw-soft"></i> words for AI as software or a mind</span>
+      <span>bigger and brighter means more films use it</span>
+    </div>
+    <div class="cloud-controls">
+      <button type="button" class="btn" data-act="back" aria-label="Back one span">Back</button>
+      <button type="button" class="btn" data-act="play" aria-label="Pause">Pause</button>
+      <button type="button" class="btn" data-act="fwd" aria-label="Forward one span">Forward</button>
+      <input type="range" class="scrub" min="0" max="{cloud_max}" step="1" value="0" aria-label="Five-year span">
+    </div>
+  </div>
+  <div class="words-fallback words-piece">
+{words_fallback}
+  </div>
+
+  <div class="text">
+    <p>Every film in this project was found by searching its plot summary for a list of words. This piece plays those words through time, one five-year span each second, from 1930–1934 to 2020–2024. The spans don’t overlap, so every film appears in exactly one frame, and five years instead of one keeps the early decades, with only a few films a year, from coming up empty. Each word is sized and shaded by the share of that span’s films that use it. Words for a machine with a body are white and words for AI as software or a mind are lilac, the same split as the next piece.</p>
+    <p>In the 1940s, a quarter of these films called the machine an automaton and 17 percent called it a mechanical man. Both words are nearly gone by the 1970s. Robot lasts the whole century but slips from {robot_50} percent of films in the 1950s to {robot_now} percent now. The name that grows is AI itself. It appears in {ai_word_70} percent of 1970s plots, {ai_word_10} percent in the 2010s and {ai_word_now} percent in 2020 to 2024. Chatbot and virtual assistant show up only in the last few years.</p>
+    <p class="note">The spans before 1950 hold only {early_lo} to {early_hi} films each, so those frames rest on very few films.</p>
+  </div>
+</section>
+
+<section class="section" id="bodies">
+  <p class="label">2 · Body or software</p>
+  <h2>Body or software</h2>
+  <p class="change">Films where AI is only software <span class="num">{soft_early}%</span> before 1970, <span class="num">{soft_now}%</span> in <span class="pill">2020–2024</span></p>
+  <div class="piece-wrap">
+    <div class="key">
+      <span><svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" class="m-b"/></svg> AI with a body (robot, android, cyborg)</span>
+      <span><svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="3.5" class="m-s"/></svg> AI as software (AI, computer program, operating system)</span>
+      <span><svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="3.5" class="m-s"/><circle cx="5" cy="5" r="1.4" class="m-b"/></svg> both</span>
+    </div>
+    <div class="scroller"><div class="stage" id="bodies-stage">
+{svg2}
+      <div class="tag" hidden></div>
+    </div></div>
+    <form class="find" id="find" autocomplete="off">
+      <label for="find-input" class="label">Find a film</label>
+      <div class="find-row">
+        <input id="find-input" type="search" placeholder="Her, RoboCop, M3GAN">
+        <button type="submit" class="btn">Find</button>
+      </div>
+      <p class="find-status" aria-live="polite"></p>
+    </form>
+  </div>
+  <div class="text">
+    <p>Each mark is one film, placed in the year it came out. Films whose AI only has a body sit above the line. Films whose AI is software, or both, hang below it.</p>
+    <p>Before 1970, {body_early} percent of these films showed AI only as a body. In 2020 to 2024 that share is {body_now} percent. Software-only films grew from {soft_early} percent to {soft_now} percent, and another {both_now} percent show both. Most of the growth below the line comes in the last five years.</p>
+  </div>
+</section>
+
+<section class="section" id="topics">
+  <p class="label">3 · Ten story types, mapped</p>
+  <h2>Ten story types, mapped</h2>
+  <p class="change">Stories whose main type is Domestic AI &amp; Family Life <span class="num">{home_dom_lo}–{home_dom_hi}%</span> in every period before, <span class="num">{home_dom_now}%</span> in <span class="pill">2020–2024</span></p>
+
+  <div class="tlegend" role="group" aria-label="Pick a story type">{topic_legend}</div>
+
+  <div class="maps">
+    <figure class="map">
+      <figcaption class="label">Stories, placed by t-SNE</figcaption>
+      <div class="stage" id="tsne-stage">
+{svg_tsne}
+        <div class="tag" hidden></div>
+      </div>
+    </figure>
+    <figure class="map">
+      <figcaption class="label">Intertopic distance map</figcaption>
+      <div class="stage" id="imap-stage">
+{svg_map}
+      </div>
+      <div class="terms">
+        <p class="label terms-title">Most common words, all story types</p>
+        <ul class="terms-list">{overall_rows}</ul>
+      </div>
+    </figure>
+  </div>
+
+  <div class="text">
+    <p>These two maps come from the topic model itself. In the stories map, every dot is one of the {n_tsne} stories, films and books, whose largest story type makes up more than 35 percent of its plot. t-SNE places stories with similar mixes of story types close together, and each dot takes the color of its largest type. The second map is an intertopic distance map like the one pyLDAvis draws. Each circle is a story type, sized by its share of all the words in the plots, and circles sit close together when their word lists are alike.</p>
+    <p>Pick a story type from the list or a circle to light it up on both maps and see its most telling words.</p>
+    <p>Domestic AI &amp; Family Life covers {home_share} percent of all the words in these plots. On the distance map it sits at one edge, closest to “{near9}” and farthest from “{far9}”. Deep Space Exploration &amp; First Contact, AI Creation &amp; Loss of Control and Clones, Aliens &amp; Rescue Missions gather on the opposite side. Before 2020, Domestic AI &amp; Family Life was the main story type of {home_dom_lo} to {home_dom_hi} percent of the stories on the map in each period. In 2020 to 2024 it is {home_dom_now} percent.</p>
+    <p class="note">t-SNE keeps neighbors together but stretches the space between groups, so the gaps between colors in the stories map don’t measure anything. The distance map is the one to read for how far apart two story types are.</p>
+  </div>
+</section>
+
+<section class="section" id="over-time">
+  <p class="label">4 · Story types over time</p>
+  <h2>Which stories grew, and which faded</h2>
+  <p class="change">Domestic AI &amp; Family Life <span class="num">{home_lo_p}–{home_hi_p}%</span> of the average film plot in every period before, <span class="num">{home_now_p}%</span> in <span class="pill">2020–2024</span></p>
+  <div class="mgrid">
+{svg_mult}
+  </div>
+  <div class="key mkey">
+    <span><i class="sw sw-line"></i> share of the average film plot, 1950 to 2024</span>
+    <span><i class="sw sw-avg"></i> its average from 1950 to 2019</span>
+  </div>
+  <div class="text">
+    <p>Each small chart follows one story type across the films, as a share of the average plot. All ten use the same scale, so a taller shape means a bigger part of what these films are about. Each point averages the films from four years before to four years after, which smooths out years with only a few releases. The charts start in 1950, since before then there are too few films a year to read. They run in order from the story type that grew the most between the 1970s and 2020 to 2024 to the one that shrank the most. Point at any chart to read a year.</p>
+    <p>Domestic AI &amp; Family Life grows the most. It holds between {home_lo_p} and {home_hi_p} percent of the average plot in every period from before 1970 through the 2010s, then reaches {home_now_p} percent in 2020 to 2024. Cyborg Action &amp; Memory, the Blade Runner and RoboCop story, grows from {mach_70} percent in the 1970s to {mach_10} percent in the 2010s. Human-Machine War &amp; Resistance, the Terminator story, never moves much, staying between {res_lo} and {res_hi} percent.</p>
+    <p>The stories that shrink are the ones set far from daily life. Heroic Protection &amp; Rebellion, the stories of kings, castles and magic, falls from {fant_early} percent before 1970 to {fant_now} percent now, with most of the drop after the 2010s. Deep Space Exploration &amp; First Contact falls from {space_70} percent in the 1970s to {space_10} percent in the 2010s, and Tech-Dystopia &amp; Apocalyptic Survival nearly disappears, from {mon_early} percent to {mon_now}. Put next to each other, the charts show AI stories moving out of fantasy kingdoms and outer space and into homes.</p>
+  </div>
+</section>
+
+<section class="section" id="now">
+  <p class="label">What this says about now</p>
+  <h2>AI moved closer</h2>
+  <figure class="photo photo-ai">
+    <img src="https://betterimagesofai.org/.netlify/images?url=/ImagesAI/fabrizio-matarese_what-is-distant-writing-_3998x1792.png&amp;w=1600&amp;q=80&amp;fm=webp" width="1600" height="717" loading="lazy" alt="A person sits in an armchair and writes in a notebook, with speech bubbles showing indefinite strokes and then a lightbulb. Nearby, a table with a laptop showing an LLM chatbot interface and a cup.">
+    <figcaption><a href="https://www.linkedin.com/in/fabrizio-matarese-5630b31a4/">Fabrizio Matarese</a> / <a href="https://betterimagesofai.org/images?artist=FabrizioMatarese&amp;title=DistantWriting">Distant Writing</a> / <a href="https://creativecommons.org/licenses/by/4.0/">Licenced by CC-BY 4.0</a></figcaption>
+  </figure>
+  <div class="text">
+    <p>Put together, the four pieces describe one change. In recent films, AI is called by its own name more often, it has a body less often, and it shows up more often at home, inside a marriage, a family or a friendship. Measured another way, Domestic AI &amp; Family Life made up {home_2010} percent of the average film plot in the 2010s and {home_now} percent in 2020 to 2024. The story type growing fastest is the one farthest from the war and space stories that defined AI on screen for decades.</p>
+    <p>I read this as a sign that people now picture AI as something close by. The AI most people use is a chatbot, open on a phone at any hour, and the newest films imagine it the same way, as a voice or a companion inside daily life. Roberts (2026) argues that people already relate to chatbots much as they relate to fictional characters. These films suggest the influence runs both ways, and the stories are catching up with how AI is used.</p>
+    <p>Two things hold that reading back. Half of the 2020s films still give AI a body, so the picture many people carry is still a robot with a face and wants of its own, while the AI they use has neither. And the home stories are uneasy. M3GAN is a doll that turns violent to protect a child, and After Yang is a family grieving a robot son. The stories bring AI into the house without deciding whether it belongs there.</p>
+    <p class="note">Some films high in Domestic AI &amp; Family Life are pandemic lockdown stories with AI in the background, like The Bubble and The Pink Cloud, so part of the 2020s rise is about home itself.</p>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <p class="label">What this can’t see</p>
+  <h2>Limits</h2>
+  <figure class="lim-fig">
+    <p class="label lim-title">How many films the data has, in each five-year span</p>
+    <div class="lim-panel">{svg_limits}</div>
+    <p class="key lim-key"><span><i class="sw lim-k-us"></i> made in the United States</span><span><i class="sw lim-k-other"></i> made elsewhere</span></p>
+    <figcaption class="note">Each bar counts the films from five years. The early bars are so short that any percentage from before 1950 rests on a handful of films. The last bar, 2020 to 2024, holds {n_now} films, fewer than the one before it, so the newest trend comes from fewer films. The black part of each bar is films made in the United States, more than half of the whole set ({n_us} of {n_films_fmt}), so these are mostly American stories about AI.</figcaption>
+  </figure>
+  <div class="text">
+    <p>These are films whose Wikipedia summaries mention AI or robot words, not every film about AI, and volunteer editors decide what a summary says. A film can be here because a robot appears once in the background.</p>
+    <p>The rise in Domestic AI &amp; Family Life is a film pattern. When I gave books and films equal weight, that story type was the least stable of the ten, and the book data stops around 2012. Body and software come from which search words a plot used, not from watching the films. The topic names are my reading of each topic’s top words and example stories.</p>
+  </div>
+</section>
+
+<footer class="section foot">
+  <details>
+    <summary class="label">Method and sources</summary>
+    <div class="text">
+      <p>Films come from the Movie Plot Embeddings Dataset (Abraham, 2025), about 92,000 feature films from 1930 to 2024 with Wikipedia plot summaries. Books come from the CMU Book Summary Dataset (Bamman and Smith, 2013). A story is included if its summary mentions at least one of about 20 AI and robot terms. Documentaries and non-fiction were removed.</p>
+      <p>Story types come from a 10-topic LDA model in Gensim, trained on {n_all} films and books after removing character names and common plot words. The stories map uses scikit-learn’s t-SNE on each story’s ten topic weights (PCA start, random state 0). The distance map measures Jensen-Shannon distance between the topics’ word lists and flattens it to two dimensions with principal coordinates, sizing each circle by its share of all words, as pyLDAvis does. Words for each topic are ranked by pyLDAvis relevance with λ = 0.6. Code and notebooks are in this repository.</p>
+      <ul class="refs">
+        <li>Abraham, N. (2025). <a href="https://huggingface.co/datasets/NiklasAbraham/MoviePlotEmbeddingsDataset">Movie Plot Embeddings Dataset</a>. Hugging Face.</li>
+        <li>Bamman, D., &amp; Smith, N. A. (2013). <a href="https://www.cs.cmu.edu/~dbamman/booksummaries.html">CMU Book Summary Dataset</a>.</li>
+        <li>Pew Research Center. (2025, June 25). <a href="https://www.pewresearch.org/short-reads/2025/06/25/34-of-us-adults-have-used-chatgpt-about-double-the-share-in-2023/">34% of U.S. adults have used ChatGPT, about double the share in 2023</a>.</li>
+        <li>Roberts, T. (2026). <a href="https://link.springer.com/article/10.1007/s11098-026-02560-8">Talkative AI and the fiction of artificial minds</a>. <i>Philosophical Studies</i>.</li>
+        <li>Sievert, C., &amp; Shirley, K. (2014). <a href="https://aclanthology.org/W14-3110/">LDAvis: A method for visualizing and interpreting topics</a>.</li>
+      </ul>
+    </div>
+  </details>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

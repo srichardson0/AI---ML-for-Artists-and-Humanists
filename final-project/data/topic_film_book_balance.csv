@@ -1,0 +1,11 @@
+topic,top_words,share_from_books,avg_weight_films,avg_weight_books,book_film_ratio,where_it_shows_up,dominant_in_films,dominant_in_books
+Machine bodies and memory,"machine, agent, order, human, world, body",0.13049450333315127,0.17606976153890846,0.07252512407000607,0.41191129831785017,both,214,31
+"Fantasy quests, save the town","fight, power, child, save, city, father",0.14590792140400208,0.1651745526243505,0.07744638185884334,0.4688759898443701,both,195,34
+Monsters and survival (mixed),"monster, city, earth, diver, space, planet",0.2749787702494869,0.05407642032971679,0.05629115948059237,1.0409557277898904,both,68,23
+Animated team battles,"planet, team, ship, fight, earth, world",0.1379883660740983,0.1067036122923183,0.04688050533856414,0.43935256109355836,both,129,16
+"School, youth and strange minds","student, school, girl, world, life, die",0.41759026431379753,0.04931670301923473,0.09705090536021727,1.9679114664734385,both,55,42
+Far-future empires and makers,"doctor, human, ship, planet, create, order",0.545039101839462,0.06789374338573037,0.22323750479988072,3.288042368375285,mostly books,76,104
+Humanity's future in space,"ship, human, earth, planet, alien, world",0.5393717085526533,0.07133782253604454,0.22926682719479294,3.2138186875405728,mostly books,76,92
+Stranded crews and ship computers,"earth, ship, crew, alien, team, force",0.1784600018958271,0.08299809304664846,0.04948392183110206,0.5962055273160312,both,90,18
+Resisting the machines,"human, planet, earth, force, plan, city",0.2228530481600977,0.06378301982389846,0.05020007029964948,0.78704442715709,both,60,22
+"AI at home: love, family, friends","house, friend, home, company, child, father",0.1794370551302043,0.16264628636141423,0.09761761686476954,0.6001834966453196,both,187,37
